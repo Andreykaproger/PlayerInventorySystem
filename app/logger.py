@@ -7,36 +7,36 @@ LOG_DIR = Path("logs")
 LOG_DIR.mkdir(exist_ok=True)
 
 formatter = logging.Formatter(
-    "%(asctime)s - %(levelname)s - %(message)s"
+    "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 
-api_logger = logging.getLogger("inventory_api")
-api_logger.setLevel(logging.INFO)
-api_file_handler = RotatingFileHandler(
-    LOG_DIR / "api_log.log",
-    encoding="utf-8",
-    maxBytes=10**6,
-    backupCount=2
-)
-api_file_handler.setFormatter(formatter)
-api_logger.addHandler(api_file_handler)
-api_console_handler = logging.StreamHandler()
-api_console_handler.setFormatter(formatter)
-api_logger.addHandler(api_console_handler)
+def create_logger(name: str, filename: str):
+    logger = logging.getLogger(name)
 
+    if logger.handlers:
+        return logger
 
-redis_logger = logging.getLogger("redis_connect")
-redis_logger.setLevel(logging.INFO)
-redis_file_handler = RotatingFileHandler(
-    LOG_DIR / "redis_log.log",
-    encoding="utf-8",
-    maxBytes=10**6,
-    backupCount=2
-)
-redis_file_handler.setFormatter(formatter)
-redis_logger.addHandler(redis_file_handler)
-redis_console_handler = logging.StreamHandler()
-redis_console_handler.setFormatter(formatter)
-redis_logger.addHandler(redis_console_handler)
+    logger.setLevel(logging.INFO)
+    file_handler = RotatingFileHandler(
+        LOG_DIR / filename,
+        encoding="utf-8",
+        maxBytes=10**6,
+        backupCount=2
+    )
+
+    console_handler = logging.StreamHandler()
+
+    file_handler.setFormatter(formatter)
+    console_handler.setFormatter(formatter)
+
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
+
+    logger.propagate = False
+
+    return logger
+
+api_logger = create_logger("inventory_api","api_log.log")
+redis_logger = create_logger("redis_connect", "redis_log.log")
 
 

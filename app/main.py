@@ -51,11 +51,14 @@ def check_error(result, errors: dict):
 
 @app.get("/")
 def root():
+    """Начальная страница."""
+
     api_logger.info("API is running")
     return {"message": "API is running"}
 
 @app.post("/items/add")
 def add_item(item: AddItem):
+    """Добавление вещи в инвентарь игрока."""
 
     api_logger.info(
         f"Adding item {item.item_id} "
@@ -85,6 +88,7 @@ def add_item(item: AddItem):
     response_model=ResponseInventory
 )
 def get_inventory(owner: str):
+    """Просмотр инвентаря игрока."""
 
     api_logger.info("Getting player inventory")
 
@@ -115,6 +119,7 @@ def get_inventory(owner: str):
 
 @app.delete("/items/delete")
 def delete_item(item: DeleteItem):
+    """Удаление вещи из инвентаря игрока."""
 
     api_logger.info(
         f"Deleting item {item.item_id} "
@@ -137,6 +142,7 @@ def delete_item(item: DeleteItem):
 
 @app.patch("/items/update")
 def update_item_property(item: UpdateItem):
+    """Обновление свойства предмета игрока."""
 
     api_logger.info(
         f"player updating {item.property_name} "
@@ -163,6 +169,7 @@ def update_item_property(item: UpdateItem):
 
 @app.post("/users/offer")
 def players_offer(data: ItemOffer):
+    """Обмен предметами игроков."""
 
     api_logger.info(
         f"Trade requested: "
