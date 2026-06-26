@@ -1,7 +1,8 @@
 import logging
-
 from pathlib import Path
+
 from logging.handlers import RotatingFileHandler
+
 
 LOG_DIR = Path("logs")
 LOG_DIR.mkdir(exist_ok=True)
@@ -36,7 +37,6 @@ def create_logger(name: str, filename: str):
 
     return logger
 
+ch_logger = create_logger("clickhouse_work", "ch_log.log")
 api_logger = create_logger("inventory_api","api_log.log")
 redis_logger = create_logger("redis_connect", "redis_log.log")
-
-

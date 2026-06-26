@@ -1,5 +1,7 @@
+from typing_extensions import Self
+
 from enum import Enum
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Rarity(str, Enum):
@@ -29,6 +31,18 @@ class UpdateItem(BaseModel):
     new_property_parameter: str
     owner: str
 
+    @model_validator(mode="after")
+    def validate_update(self) -> Self:
+        if (
+                self.property_name == "rarity"
+                and self.new_property_parameter not in Rarity._value2member_map_
+        ):
+            raise ValueError(
+                f"Invalid rarity: {self.new_property_parameter}"
+            )
+
+        return self
+
 class DeleteItem(BaseModel):
     item_id: int
     owner: str
@@ -38,7 +52,3 @@ class ItemOffer(BaseModel):
     second_player_item_id: int
     first_player_name: str
     second_player_name: str
-
-
-
-
